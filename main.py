@@ -1,23 +1,43 @@
-"""A grandpa's funniest one-liner, written to entry.txt."""
+#!/usr/bin/env python3
+"""Write one line: grandpa's funniest one-liner.
+
+Contract: exactly one line, at most 200 characters, written to
+$ENTRY_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+The line and its length are also printed to stdout.
+"""
 
 import os
 from pathlib import Path
 
-# Candidate lines considered:
-# - "I didn't survive 40 years of marriage by winning arguments, I survived by napping through them."
-# - "At my age, getting lucky means finding my glasses while I'm wearing them."
-# - "Your grandma says I snore like a tractor, which is unfair - tractors stop when you turn the key."
-# - "I keep my hearing aids in a drawer so your grandma's stories get the director's cut, not the whole film."
-# Critique: the marriage-nap line is flat, the glasses gag is a stock joke, and the hearing-aid line needs explaining. The tractor comparison is concrete and visual, so the revision sharpens it into a fairness complaint on behalf of tractors.
-LINE = "Your grandma says I snore like a tractor, which is unfair to tractors — they stop when you turn the key."
+# Candidate lines considered while drafting:
+# 1. "I am not old, I am just chronologically gifted."
+# 2. "Back in my day, we had to walk uphill both ways, and we liked it."
+# 3. "At my age, getting lucky means finding my car in the parking lot."
+# 4. "I don't need a hearing aid, everyone else needs to speak up."
+# 5. "My memory is fine. It is the recall that retired before I did."
+#
+# Draft v1 used candidate 3, the parking-lot joke. On reflection it
+# is well worn and could belong to any older comic. Revision: make it
+# unmistakably a grandpa — sixty years of marriage, still telling the
+# same jokes, and a wife whose hearing loss is doing him a favour.
+# Warm first, punchline last.
+
+LINE = (
+    "Your grandma and I have been married 60 years, and she still "
+    "thinks I'm funny. The hearing loss helps."
+)
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 200, f"line is {len(LINE)} chars, limit is 200"
+
+    output_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+
     print(LINE)
-    print(len(LINE))
+    print(f"({len(LINE)} characters)")
 
 
 if __name__ == "__main__":
